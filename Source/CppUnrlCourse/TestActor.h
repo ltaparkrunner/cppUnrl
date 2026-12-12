@@ -31,6 +31,18 @@ public:
 
 	UFUNCTION(BlueprintCallable, Category = "TankInfo")
 	void PrintHealth();
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Components")
+	UStaticMeshComponent* TestMeshComponent;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Components")
+	UCameraComponent* TestCameraComponent;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Components")
+	USpringArmComponent* TestSpringArm;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Components")
+	USphereComponent* TestCollision;	
 };
 
 USTRUCT(BlueprintType)
