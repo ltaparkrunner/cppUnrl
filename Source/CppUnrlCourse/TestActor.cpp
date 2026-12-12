@@ -2,6 +2,7 @@
 
 
 #include "TestActor.h"
+#include <iostream>
 
 // Sets default values
 ATestActor::ATestActor()
@@ -23,5 +24,10 @@ void ATestActor::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 
+}
+
+void ATestActor::PrintHealth()
+{
+	std::cout << "Health: " << Health << std::endl;
 }
 
