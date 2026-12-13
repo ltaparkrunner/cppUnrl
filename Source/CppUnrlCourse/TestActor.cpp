@@ -32,7 +32,8 @@ ATestActor::ATestActor()
 void ATestActor::BeginPlay()
 {
 	Super::BeginPlay();
-	
+	// GetWorldTimerManager().SetTimer(TestRotationTimer, this, &ATestActor::TestRotateActor, 0.016f, true);
+	GetWorld()->GetTimerManager().SetTimer(TestRotationTimer, this, &ATestActor::TestRotateActor, 0.016f, true);
 }
 
 // Called every frame
@@ -43,7 +44,7 @@ void ATestActor::Tick(float DeltaTime)
 	{
 		GEngine->AddOnScreenDebugMessage(1, 0.1f, FColor::Green, TEXT("Tick works!"));
 	}
-	TestRotateActor();
+	// TestRotateActor();
 }
 
 void ATestActor::PrintHealth()
