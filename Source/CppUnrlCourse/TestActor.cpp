@@ -24,23 +24,8 @@ ATestActor::ATestActor()
 	TestCameraComponent->SetupAttachment(TestSpringArm, USpringArmComponent::SocketName); // Attach the camera to the end of the boom and let the boom adjust to match the controller orientation
 
 	static ConstructorHelpers::FObjectFinder<UStaticMesh> TestMeshAsset(TEXT("StaticMesh'/Game/Fab/BitCoin/bitcoin/StaticMeshes/bitcoin.bitcoin'"));
-	// TestMeshAsset->LoadSynchronous();
 	TestMeshComponent->SetStaticMesh(TestMeshAsset.Object);
-
-	/*
-	static ConstructorHelpers::FObjectFinder<UStaticMesh> TestMeshAsset(
-		TEXT("/Script/Engine.StaticMesh'/Game/Fab/BitCoin/bitcoin/StaticMeshes/bitcoin.bitcoin'")
-		// TEXT("/Game/Fab/BitCoin/bitcoin/StaticMeshes/bitcoin.bitcoin")
-	);
-
-	if (TestMeshAsset.Succeeded() && TestMeshComponent)
-	{
-		TestMeshComponent->SetStaticMesh(TestMeshAsset.Object);
-	}
-
-	static ConstructorHelpers::FClassFinder<UCameraComponent> TestCameraComponentClass(TEXT("/Script/Engine.CameraComponent"));
-	TestCameraComponentClass.Class->GetDefaultObject<UCameraComponent>()->SetFieldOfView(90.0f);
-	*/
+	PrimaryActorTick.bCanEverTick = true;
 }
 
 // Called when the game starts or when spawned
@@ -54,7 +39,11 @@ void ATestActor::BeginPlay()
 void ATestActor::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
-
+	if (GEngine)
+	{
+		GEngine->AddOnScreenDebugMessage(1, 0.1f, FColor::Green, TEXT("Tick works!"));
+	}
+	TestRotateActor();
 }
 
 void ATestActor::PrintHealth()
@@ -62,3 +51,22 @@ void ATestActor::PrintHealth()
 	std::cout << "Health: " << Health << std::endl;
 }
 
+/*
+void ATestActor::TestRotateActor()
+{
+	FRotator NewRotation = TestMeshComponent->GetRelativeRotation();
+	NewRotation.Yaw += RotationSpeed * 0.16f;
+	TestMeshComponent->SetRelativeRotation(NewRotation);
+	// SetActorRotation(NewRotation);
+}
+*/
+
+void ATestActor::TestRotateActor()
+{
+	// Используем реальное время кадра вместо жёстких 0.16f
+	float DeltaTime = GetWorld()->GetDeltaSeconds();
+
+	// Поворачиваем весь актор вокруг вертикальной оси Z (Yaw)
+	// AddActorLocalRotation(FRotator(0.0f, RotationSpeed * DeltaTime, 0.0f));
+	AddActorLocalRotation(FRotator(RotationSpeed * DeltaTime, 0.0f, 0.0f));
+}

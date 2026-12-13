@@ -42,7 +42,15 @@ public:
 	USpringArmComponent* TestSpringArm;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Components")
-	USphereComponent* TestCollision;	
+	USphereComponent* TestCollision;
+
+	FTimerHandle TestRotationTimer;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Rotation")
+	float RotationSpeed = 45.0f; // Degrees per second
+
+	UFUNCTION(BlueprintCallable, Category = "Rotation")
+	void TestRotateActor();
+
 };
 
 USTRUCT(BlueprintType)
