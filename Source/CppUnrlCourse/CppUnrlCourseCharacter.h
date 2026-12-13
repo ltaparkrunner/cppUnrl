@@ -5,6 +5,7 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Character.h"
 #include "Logging/LogMacros.h"
+#include "TestInterface.h"
 #include "CppUnrlCourseCharacter.generated.h"
 
 class USpringArmComponent;
@@ -19,7 +20,7 @@ DECLARE_LOG_CATEGORY_EXTERN(LogTemplateCharacter, Log, All);
  *  Implements a controllable orbiting camera
  */
 UCLASS(abstract)
-class ACppUnrlCourseCharacter : public ACharacter
+class ACppUnrlCourseCharacter : public ACharacter, public ITestInterface
 {
 	GENERATED_BODY()
 
@@ -97,5 +98,9 @@ public:
 
 	/** Returns FollowCamera subobject **/
 	FORCEINLINE class UCameraComponent* GetFollowCamera() const { return FollowCamera; }
+
+	UFUNCTION()
+	void TestDestroyActor_Implementation() override;
+
 };
 

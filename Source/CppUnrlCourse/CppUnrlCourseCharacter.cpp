@@ -144,3 +144,6 @@ void ACppUnrlCourseCharacter::DoJumpEnd()
 	// signal the character to stop jumping
 	StopJumping();
 }
+
+void ACppUnrlCourseCharacter::TestDestroyActor_Implementation()
+{}

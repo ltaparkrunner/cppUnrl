@@ -9,12 +9,13 @@
 #include "GameFramework/SpringArmComponent.h"
 #include "Components/SphereComponent.h"
 #include "CppUnrlCourseCharacter.h"
+#include "TestInterface.h"
 #include "Kismet/GameplayStatics.h"
 #include "TestActor.generated.h"
 
 
 UCLASS()
-class CPPUNRLCOURSE_API ATestActor : public AActor
+class CPPUNRLCOURSE_API ATestActor : public AActor, public ITestInterface
 {
 	GENERATED_BODY()
 	

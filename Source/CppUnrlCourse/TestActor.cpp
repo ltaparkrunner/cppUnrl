@@ -26,6 +26,8 @@ ATestActor::ATestActor()
 	static ConstructorHelpers::FObjectFinder<UStaticMesh> TestMeshAsset(TEXT("StaticMesh'/Game/Fab/BitCoin/bitcoin/StaticMeshes/bitcoin.bitcoin'"));
 	TestMeshComponent->SetStaticMesh(TestMeshAsset.Object);
 	PrimaryActorTick.bCanEverTick = true;
+
+	Tags.Add(FName("ActorForDestroy")
 }
 
 // Called when the game starts or when spawned
