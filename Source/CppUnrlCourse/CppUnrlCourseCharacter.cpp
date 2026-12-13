@@ -65,11 +65,24 @@ void ACppUnrlCourseCharacter::SetupPlayerInputComponent(UInputComponent* PlayerI
 
 		// Looking
 		EnhancedInputComponent->BindAction(LookAction, ETriggerEvent::Triggered, this, &ACppUnrlCourseCharacter::Look);
+
+		// Destroy Actor
+		EnhancedInputComponent->BindAction(DestroyTestActor, ETriggerEvent::Started, this, &ACppUnrlCourseCharacter::DestroyEvent);
 	}
 	else
 	{
 		UE_LOG(LogCppUnrlCourse, Error, TEXT("'%s' Failed to find an Enhanced Input component! This template is built to use the Enhanced Input system. If you intend to use the legacy system, then you will need to update this C++ file."), *GetNameSafe(this));
 	}
+}
+
+void ACppUnrlCourseCharacter::DestroyEvent(const FInputActionValue& Value)
+{
+	// input is a boolean
+	//bool bPressed = Value.Get<bool>();
+	//if (bPressed)
+	//{
+		Destroy();
+	//}
 }
 
 void ACppUnrlCourseCharacter::Move(const FInputActionValue& Value)
