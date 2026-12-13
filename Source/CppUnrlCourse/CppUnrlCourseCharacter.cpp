@@ -9,6 +9,7 @@
 #include "GameFramework/Controller.h"
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
+#include "Kismet/KismetSystemLibrary.h"
 #include "InputActionValue.h"
 #include "CppUnrlCourse.h"
 
@@ -147,3 +148,48 @@ void ACppUnrlCourseCharacter::DoJumpEnd()
 
 void ACppUnrlCourseCharacter::TestDestroyActor_Implementation()
 {}
+
+void ACppUnrlCourseCharacter::TestLineTrace()
+{
+	// starting and final points of the line trace
+	FVector StartLocation = GetActorLocation();
+	FVector EndLocation = StartLocation + (GetActorForwardVector() * 200.0f);
+
+	// Trace parameters
+	FHitResult HitResult;
+	FCollisionQueryParams CollisionParams;
+	CollisionParams.AddIgnoredActor(this); // Ignore the character itself
+
+	// Creation of the line trace
+	bool bHit = GetWorld()->LineTraceSingleByObjectType(HitResult, StartLocation, EndLocation, FCollisionObjectQueryParams(ECollisionChannel::ECC_WorldDynamic), CollisionParams);
+
+/*
+	bool Hit = UKismetSystemLibrary::SphereTraceSingleForObjects(GetWorld(),
+		StartLocation,
+		EndLocation,
+		10.0f, // Sphere radius
+		TArray<TEnumAsByte<EObjectTypeQuery>>{ EObjectTypeQuery::ObjectTypeQuery1 }, // Object types to trace against
+		false, // Trace complex
+		TArray<AActor*>(), // Actors to ignore
+		EDrawDebugTrace::ForDuration, // Draw debug trace
+		HitResult,
+		true // Ignore self
+	);
+*/
+
+	// verify if the line trace hit something
+
+	if (bHit)
+	{
+		AActor* HitActor = HitResult.GetActor();
+		if (HitActor != nullptr && HitActor->ActorHasTag(FName("ActorForDestroy")))
+		{
+			HitActor->Destroy();
+		}
+		DrawDebugLine(GetWorld(), StartLocation, EndLocation, FColor::Red, false, 5.0f, 0.f, 3.0f);
+	}
+	else
+	{
+		DrawDebugLine(GetWorld(), StartLocation, EndLocation, FColor::Green, false, 5.0f, 0.f, 3.0f);
+	}
+}

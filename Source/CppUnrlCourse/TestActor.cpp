@@ -27,7 +27,7 @@ ATestActor::ATestActor()
 	TestMeshComponent->SetStaticMesh(TestMeshAsset.Object);
 	PrimaryActorTick.bCanEverTick = true;
 
-	Tags.Add(FName("ActorForDestroy")
+	Tags.Add(FName("ActorForDestroy"));
 }
 
 // Called when the game starts or when spawned

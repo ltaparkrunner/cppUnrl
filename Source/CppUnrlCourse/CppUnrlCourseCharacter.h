@@ -102,5 +102,8 @@ public:
 	UFUNCTION()
 	void TestDestroyActor_Implementation() override;
 
+	UFUNCTION(BlueprintCallable)
+	void TestLineTrace();
+
 };
 
