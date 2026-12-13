@@ -44,23 +44,15 @@ void ATestActor::Tick(float DeltaTime)
 	{
 		GEngine->AddOnScreenDebugMessage(1, 0.1f, FColor::Green, TEXT("Tick works!"));
 	}
-	// TestRotateActor();
+	CheckDistance();
+	PrintHealth();
 }
 
 void ATestActor::PrintHealth()
 {
-	std::cout << "Health: " << Health << std::endl;
+	GEngine->AddOnScreenDebugMessage(-1, 2.0f, FColor::Cyan, FString::Printf(TEXT("Actor Position: %s"), *GetActorLocation().ToString()));
 }
 
-/*
-void ATestActor::TestRotateActor()
-{
-	FRotator NewRotation = TestMeshComponent->GetRelativeRotation();
-	NewRotation.Yaw += RotationSpeed * 0.16f;
-	TestMeshComponent->SetRelativeRotation(NewRotation);
-	// SetActorRotation(NewRotation);
-}
-*/
 
 void ATestActor::TestRotateActor()
 {
@@ -70,4 +62,20 @@ void ATestActor::TestRotateActor()
 	// Поворачиваем весь актор вокруг вертикальной оси Z (Yaw)
 	// AddActorLocalRotation(FRotator(0.0f, RotationSpeed * DeltaTime, 0.0f));
 	AddActorLocalRotation(FRotator(RotationSpeed * DeltaTime, 0.0f, 0.0f));
+}
+
+void ATestActor::CheckDistance()
+{
+	ACppUnrlCourseCharacter* TestPlayerCharacter = Cast<ACppUnrlCourseCharacter>(UGameplayStatics::GetPlayerCharacter(GetWorld(), 0));
+	// FVector GetCoinLocation = GetActorLocation();
+	if (TestPlayerCharacter != nullptr && GetDistanceTo(TestPlayerCharacter) < 200.0f)
+	{
+		GetWorld()->GetTimerManager().ClearTimer(TestRotationTimer);
+		UE_LOG(LogTemp, Warning, TEXT("Player is within 200 units of the TestActor. Stopping rotation. Warning."));
+		UE_LOG(LogTemp, Display, TEXT("Player is within 200 units of the TestActor. Stopping rotation. Display."));
+	}
+	else
+	{
+		TestRotateActor();
+	}
 }

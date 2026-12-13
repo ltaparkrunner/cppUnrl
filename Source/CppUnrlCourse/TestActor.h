@@ -8,7 +8,10 @@
 #include "Camera/CameraComponent.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "Components/SphereComponent.h"
+#include "CppUnrlCourseCharacter.h"
+#include "Kismet/GameplayStatics.h"
 #include "TestActor.generated.h"
+
 
 UCLASS()
 class CPPUNRLCOURSE_API ATestActor : public AActor
@@ -50,6 +53,9 @@ public:
 
 	UFUNCTION(BlueprintCallable, Category = "Rotation")
 	void TestRotateActor();
+
+	UFUNCTION(BlueprintCallable, Category = "Distance")
+	void CheckDistance();
 
 };
 
