@@ -52,7 +52,7 @@ void ATestActor::Tick(float DeltaTime)
 		GEngine->AddOnScreenDebugMessage(1, 0.1f, FColor::Green, TEXT("Tick works!"));
 	}
 	CheckDistance();
-	PrintHealth();
+	// PrintHealth();
 }
 
 void ATestActor::PrintHealth()
@@ -96,6 +96,10 @@ void ATestActor::TestStartingOverlapEvent(UPrimitiveComponent* OverlappedCompone
 		if(TestPlayerCharacter != nullptr && TestPlayerCharacter->TestCoinWidget)
 		{
 			TestPlayerCharacter->TestCoinWidget->CoinCount++;
+		}
+		if (Implements<UTestInterface>())
+		{
+			ITestInterface::Execute_TestDestroyActor(this);
 		}
 	}
 }
