@@ -193,3 +193,16 @@ void ACppUnrlCourseCharacter::TestLineTrace()
 		DrawDebugLine(GetWorld(), StartLocation, EndLocation, FColor::Green, false, 5.0f, 0.f, 3.0f);
 	}
 }
+
+void ACppUnrlCourseCharacter::BeginPlay()
+{
+	Super::BeginPlay();
+
+	TestCoinWidget = CreateWidget<UTestCoinCollectorWidget>(GetWorld(), TestWidgetRef);
+	TestCoinWidget->AddToViewport();
+	//if (TestCoinWidget->IsInViewport())
+	//{
+	//	TestCoinWidget->SetVisibility(ESlateVisibility::Visible);
+	//	TestCoinWidget->RemoveFromParent();
+	//}
+}

@@ -6,6 +6,7 @@
 #include "GameFramework/Character.h"
 #include "Logging/LogMacros.h"
 #include "TestInterface.h"
+#include "TestCoinCollectorWidget.h"
 #include "CppUnrlCourseCharacter.generated.h"
 
 class USpringArmComponent;
@@ -104,6 +105,15 @@ public:
 
 	UFUNCTION(BlueprintCallable)
 	void TestLineTrace();
+
+	UPROPERTY(EditDefaultsOnly)
+	TSubclassOf<UTestCoinCollectorWidget> TestWidgetRef;
+
+	UPROPERTY()
+	class UTestCoinCollectorWidget* TestCoinWidget;
+
+protected:
+	virtual void BeginPlay() override;
 
 };
 

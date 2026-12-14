@@ -36,6 +36,11 @@ void ATestActor::BeginPlay()
 	Super::BeginPlay();
 	// GetWorldTimerManager().SetTimer(TestRotationTimer, this, &ATestActor::TestRotateActor, 0.016f, true);
 	GetWorld()->GetTimerManager().SetTimer(TestRotationTimer, this, &ATestActor::TestRotateActor, 0.016f, true);
+	if (TestCollision)
+	{
+		TestCollision->OnComponentBeginOverlap.AddDynamic(this, &ATestActor::TestStartingOverlapEvent);
+		TestCollision->OnComponentEndOverlap.AddDynamic(this, &ATestActor::TestEndingOverlapEvent);
+	}
 }
 
 // Called every frame
@@ -79,5 +84,26 @@ void ATestActor::CheckDistance()
 	else
 	{
 		TestRotateActor();
+	}
+}
+
+void ATestActor::TestStartingOverlapEvent(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
+{
+	if(OtherActor->IsA<ACppUnrlCourseCharacter>())
+	{
+		GEngine->AddOnScreenDebugMessage(-1, 2.0f, FColor::Yellow, FString::Printf(TEXT("Overlap event: %s"), *OtherActor->GetName()));	
+		ACppUnrlCourseCharacter* TestPlayerCharacter = Cast<ACppUnrlCourseCharacter>(OtherActor);
+		if(TestPlayerCharacter != nullptr && TestPlayerCharacter->TestCoinWidget)
+		{
+			TestPlayerCharacter->TestCoinWidget->CoinCount++;
+		}
+	}
+}
+
+void ATestActor::TestEndingOverlapEvent(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex)
+{
+	if (OtherActor->IsA<ACppUnrlCourseCharacter>())
+	{
+		GEngine->AddOnScreenDebugMessage(-1, 2.0f, FColor::Yellow, FString::Printf(TEXT("End Overlap")));
 	}
 }

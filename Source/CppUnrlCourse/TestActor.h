@@ -58,6 +58,12 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Distance")
 	void CheckDistance();
 
+	UFUNCTION()
+	void TestStartingOverlapEvent(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult);
+
+	UFUNCTION()
+	void TestEndingOverlapEvent(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex);
+
 };
 
 USTRUCT(BlueprintType)
