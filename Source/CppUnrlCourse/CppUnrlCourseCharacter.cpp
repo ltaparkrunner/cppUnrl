@@ -10,11 +10,13 @@
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
 #include "Kismet/KismetSystemLibrary.h"
+#include "Kismet/GameplayStatics.h"
 #include "InputActionValue.h"
 #include "CppUnrlCourse.h"
 
 ACppUnrlCourseCharacter::ACppUnrlCourseCharacter()
 {
+	TestAudio = CreateDefaultSubobject<UAudioComponent>(TEXT("TestAudio"));
 	// Set size for collision capsule
 	GetCapsuleComponent()->InitCapsuleSize(42.f, 96.0f);
 		
@@ -191,6 +193,27 @@ void ACppUnrlCourseCharacter::TestLineTrace()
 	else
 	{
 		DrawDebugLine(GetWorld(), StartLocation, EndLocation, FColor::Green, false, 5.0f, 0.f, 3.0f);
+	}
+}
+
+void ACppUnrlCourseCharacter::TestPlaySound(float SoundVolume, float SoundPitch)
+{
+	if (TestAudio)
+	{
+		TestAudio->SetVolumeMultiplier(SoundVolume);
+		TestAudio->SetPitchMultiplier(SoundPitch);
+		TestAudio->Activate(); // Ensure the audio component is active
+		TestAudio->Play();
+		// TestAudio->SetSound(point_to_sound track);
+		// UGameplayStatics::PlaySoundAtLocation(this, TestAudio->Sound, GetActorLocation(), SoundVolume, SoundPitch);
+	}
+}
+
+void ACppUnrlCourseCharacter::TestStopSound()
+{
+	if (TestAudio && TestAudio->IsPlaying())
+	{
+		TestAudio->Stop();
 	}
 }
 

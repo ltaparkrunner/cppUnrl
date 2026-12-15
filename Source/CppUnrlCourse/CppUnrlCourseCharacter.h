@@ -7,6 +7,7 @@
 #include "Logging/LogMacros.h"
 #include "TestInterface.h"
 #include "TestCoinCollectorWidget.h"
+#include "Components/AudioComponent.h"
 #include "CppUnrlCourseCharacter.generated.h"
 
 class USpringArmComponent;
@@ -111,6 +112,15 @@ public:
 
 	UPROPERTY()
 	class UTestCoinCollectorWidget* TestCoinWidget;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Audio")
+	UAudioComponent* TestAudio;
+
+	UFUNCTION(BlueprintCallable, Category = "Audio")
+	void TestPlaySound(float SoundVolume, float SoundPitch);
+
+	UFUNCTION(BlueprintCallable, Category = "Audio")
+	void TestStopSound();
 
 protected:
 	virtual void BeginPlay() override;
