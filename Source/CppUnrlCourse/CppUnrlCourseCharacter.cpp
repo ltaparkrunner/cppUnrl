@@ -217,6 +217,30 @@ void ACppUnrlCourseCharacter::TestStopSound()
 	}
 }
 
+void ACppUnrlCourseCharacter::TestPlayAnimationFunc(UAnimationAsset* TestAnimAsset)
+{
+	if (TestAnimAsset && GetMesh())
+	{
+		GetMesh()->PlayAnimation(TestAnimAsset, false);
+	}
+}
+
+void ACppUnrlCourseCharacter::TestPlayMontageFunc(UAnimMontage* TestMontageAsset)
+{
+	if (TestMontageAsset && GetMesh())
+	{
+		PlayAnimMontage(TestMontageAsset, 1.0f, FName("DefaultStart"));
+		TestMontageAsset->GetPlayLength();
+		// StopAnimMontage(TestMontageAsset);
+
+		//GetMesh()->GetAnimInstance()->Montage_IsPlaying(TestMontageAsset);
+		//GetMesh()->GetAnimInstance()->Montage_Play(TestMontageAsset);
+		// GetActorForwardVector()
+		// GetVelocity
+
+	}
+}
+
 void ACppUnrlCourseCharacter::BeginPlay()
 {
 	Super::BeginPlay();

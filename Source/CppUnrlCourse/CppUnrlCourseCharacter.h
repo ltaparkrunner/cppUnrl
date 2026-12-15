@@ -122,6 +122,12 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Audio")
 	void TestStopSound();
 
+	UFUNCTION(BlueprintCallable, Category = "Anim")
+	void TestPlayAnimationFunc(UAnimationAsset* TestAnimAsset);
+
+	UFUNCTION(BlueprintCallable, Category = "Anim")
+	void TestPlayMontageFunc(UAnimMontage* TestMontageAsset);
+
 protected:
 	virtual void BeginPlay() override;
 
